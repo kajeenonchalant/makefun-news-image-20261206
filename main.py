@@ -213,38 +213,49 @@ def pic_star(cx, cy, r, rgb):
 
 
 def pic_flame(x, y, rgb, s=1):
-    triangle(x + 18 * s, y, x + 4 * s, y + 34 * s, x + 32 * s, y + 34 * s, rgb)
-    disc(x + 18 * s, y + 32 * s, 13 * s, rgb)
-    triangle(x + 18 * s, y + 12 * s, x + 11 * s, y + 32 * s, x + 25 * s, y + 32 * s, GOLD)
+    triangle(x + 18 * s, y, x + 4 * s, y + 30 * s, x + 32 * s, y + 30 * s, rgb)
+    disc(x + 18 * s, y + 28 * s, 11 * s, rgb)
+    triangle(x + 18 * s, y + 10 * s, x + 11 * s, y + 28 * s, x + 25 * s, y + 28 * s, GOLD)
 
 
 def pic_tent(x, y, rgb):
-    triangle(x + 30, y, x, y + 44, x + 60, y + 44, rgb)
-    triangle(x + 30, y + 18, x + 18, y + 44, x + 42, y + 44, PAPER)
+    triangle(x + 30, y, x, y + 40, x + 60, y + 40, rgb)
+    triangle(x + 30, y + 16, x + 18, y + 40, x + 42, y + 40, PAPER)
 
 
 def pic_pick(x, y, rgb):
-    line(x, y + 40, x + 52, y + 6, rgb, 5)
-    line(x + 8, y + 48, x + 58, y + 16, rgb, 5)
-    triangle(x + 52, y + 2, x + 62, y + 14, x + 46, y + 16, rgb)
-    rect(x, y + 44, 16, 12, GOLD)
+    line(x, y + 32, x + 52, y + 4, rgb, 5)
+    line(x + 8, y + 40, x + 58, y + 12, rgb, 5)
+    triangle(x + 52, y, x + 62, y + 12, x + 46, y + 14, rgb)
+    rect(x, y + 34, 16, 8, GOLD)
+
+
+def pic_ship(x, y, rgb):
+    rect(x + 30, y + 6, 4, 22, rgb)
+    rect(x + 8, y + 18, 16, 10, GOLD)
+    rect(x + 38, y + 18, 16, 10, rgb)
+    rect(x + 4, y + 28, 50, 10, rgb)
+    triangle(x + 54, y + 28, x + 66, y + 38, x + 54, y + 38, rgb)
+    line(x, y + 41, x + 18, y + 41, TEAL, 3)
+    line(x + 26, y + 41, x + 48, y + 41, TEAL, 3)
+    line(x + 52, y + 41, x + 66, y + 41, TEAL, 3)
 
 
 def pic_rocket(x, y, rgb):
     triangle(x + 22, y, x + 10, y + 16, x + 34, y + 16, rgb)
     rect(x + 10, y + 16, 24, 20, rgb)
-    triangle(x + 10, y + 28, x + 2, y + 40, x + 10, y + 40, RED)
-    triangle(x + 34, y + 28, x + 42, y + 40, x + 34, y + 40, RED)
-    triangle(x + 22, y + 38, x + 16, y + 48, x + 28, y + 48, ORANGE)
+    triangle(x + 10, y + 28, x + 2, y + 38, x + 10, y + 38, RED)
+    triangle(x + 34, y + 28, x + 42, y + 38, x + 34, y + 38, RED)
+    triangle(x + 22, y + 34, x + 16, y + 42, x + 28, y + 42, ORANGE)
 
 
 def pic_chart_up(x, y, rgb):
-    line(x, y + 52, x + 58, y + 52, INK, 3)
-    line(x, y + 52, x, y + 4, INK, 3)
-    rect(x + 8, y + 34, 10, 18, rgb)
-    rect(x + 24, y + 24, 10, 28, rgb)
-    rect(x + 40, y + 10, 10, 42, rgb)
-    line(x + 6, y + 30, x + 48, y + 6, RED, 4)
+    line(x, y + 44, x + 58, y + 44, INK, 3)
+    line(x, y + 44, x, y + 4, INK, 3)
+    rect(x + 8, y + 28, 10, 16, rgb)
+    rect(x + 24, y + 20, 10, 24, rgb)
+    rect(x + 40, y + 8, 10, 36, rgb)
+    line(x + 6, y + 24, x + 48, y + 4, RED, 4)
 
 
 # ---------------------------------------------------------------- page
@@ -253,14 +264,20 @@ def card(x, y, w, h, colour, section, headline, body, stat, stat_label, pic):
     frame(x, y, w, h, INK, 3)
     rect(x, y, w, 30, colour)
     draw_text(x + 10, y + 8, section, 2, WHITE)
-    draw_block(x + 12, y + 40, headline, 3, INK, w - 168, 27)
-    draw_block(x + 12, y + 98, body, 2, INK, w - 168, 18)
+    draw_block(x + 12, y + 38, headline, 3, INK, w - 168, 26)
+    draw_block(x + 12, y + 90, body, 2, INK, w - 168, 16)
     # right rail: big stat over a simple picture
     rx = x + w - 148
-    stat_scale = 7 if len(stat) <= 2 else 6
-    draw_text_c(rx + 66, y + 40, stat, stat_scale, colour)
-    draw_text_c(rx + 66, y + 94, stat_label, 2, GREY)
-    pic(rx + 38, y + 114)
+    if len(stat) <= 2:
+        stat_scale = 7
+    elif len(stat) == 3:
+        stat_scale = 6
+    else:
+        stat_scale = 5
+    draw_text_c(rx + 66, y + 34, stat, stat_scale, colour)
+    label_y = y + 40 + 7 * stat_scale
+    draw_text_c(rx + 66, label_y, stat_label, 2, GREY)
+    pic(rx + 38, label_y + 20)
 
 
 def build_page():
@@ -273,79 +290,80 @@ def build_page():
     draw_text_c(W // 2, 66, "SUNDAY, 6 DECEMBER 2026", 3, GOLD)
 
     # ---- lead story
-    ly = 122
-    rect(24, ly, 976, 278, WHITE)
-    frame(24, ly, 976, 278, INK, 4)
+    ly = 120
+    rect(24, ly, 976, 258, WHITE)
+    frame(24, ly, 976, 258, INK, 4)
     rect(24, ly, 976, 34, RED)
     draw_text(40, ly + 10, "LEAD STORY - UNITED STATES", 2, WHITE)
     draw_text(24 + 976 - 10 - text_w("NO. 65 YEARS", 2), ly + 10,
               "NO. 65 YEARS", 2, WHITE)
-    draw_block(40, ly + 48, "FORT HOOD GUNMAN EXECUTED BY FIRING SQUAD", 4,
-               INK, 600, 38)
-    draw_block(40, ly + 132,
+    draw_block(40, ly + 46, "FORT HOOD GUNMAN EXECUTED BY FIRING SQUAD", 4,
+               INK, 600, 36)
+    draw_block(40, ly + 128,
                "FORMER ARMY MAJOR NIDAL HASAN, 56, WAS EXECUTED AT FORT "
-               "HOOD, TEXAS, THE BASE WHERE HE KILLED 13 PEOPLE IN 2009. "
-               "A 14-SOLDIER SQUAD CARRIED OUT THE SENTENCE, APPROVED BY "
-               "PRESIDENT TRUMP IN OCTOBER.", 2, INK, 590, 18)
+               "HOOD, TEXAS, WHERE HE KILLED 13 PEOPLE IN 2009. FIRST US "
+               "MILITARY EXECUTION SINCE 1961; FIRST BY FIRING SQUAD "
+               "SINCE 1945.", 2, INK, 590, 18)
     # giant stat
-    draw_text(690, ly + 52, "65", 20, RED)
-    draw_text_c(690 + text_w("65", 20) // 2, ly + 196, "YEARS SINCE THE", 2, INK)
+    draw_text(690, ly + 50, "65", 20, RED)
+    draw_text_c(690 + text_w("65", 20) // 2, ly + 198, "YEARS SINCE THE", 2, INK)
     draw_text_c(690 + text_w("65", 20) // 2, ly + 216, "LAST US MILITARY", 2, INK)
-    draw_text_c(690 + text_w("65", 20) // 2, ly + 236, "EXECUTION IN 1961", 2, INK)
+    draw_text_c(690 + text_w("65", 20) // 2, ly + 234, "EXECUTION IN 1961", 2, INK)
     # timeline diagram along the bottom of the lead block
-    ty = ly + 252
+    ty = ly + 226
     line(48, ty, 640, ty, GREY, 3)
     for tx, lab in ((48, "1945"), (330, "1961"), (592, "2026")):
         disc(tx + 24, ty, 7, NAVY)
         draw_text(tx, ty - 24, lab, 2, NAVY)
 
     # ---- story cards, row 1
-    card(24, 412, 480, 168, ORANGE, "CHINA - DISASTER",
+    card(24, 390, 480, 158, ORANGE, "CHINA - DISASTER",
          "TUNNEL FIRE KILLS 26 IN FUJIAN",
-         "TRUCK TYRE FIRE IN THE 2.4 KM JIKENG TUNNEL. "
-         "10 IN HOSPITAL.",
+         "A TRUCK TYRE FIRE FILLED THE 2.4 KM JIKENG TUNNEL. "
+         "MOST DEAD WERE ON A TRAPPED BUS.",
          "26", "DEAD", lambda px, py: pic_flame(px, py, ORANGE))
-    card(520, 412, 480, 168, TEAL, "PAKISTAN - ATTACK",
-         "DEADLY MINE ATTACK",
-         "GUNMEN RAMMED BARRICK'S REKO DIQ MINE. "
-         "950 PEOPLE SECURED.",
+    card(520, 390, 480, 158, TEAL, "PAKISTAN - ATTACK",
+         "GUNMEN KILL 8 AT REKO DIQ MINE",
+         "ATTACKERS RAMMED BARRICK'S COPPER-GOLD MINE IN "
+         "BALOCHISTAN. OVER 950 STAFF SECURED.",
          "8", "KILLED", lambda px, py: pic_pick(px, py, TEAL))
 
     # ---- story cards, row 2
-    card(24, 590, 480, 168, GREEN, "GAZA - STORM WARNING",
-         "GAZA BRACES FOR STORM",
-         "EARLIER STORMS HIT 220,000 PEOPLE AND DAMAGED 103,000 "
-         "TENTS. NEW STORM COMING.",
-         "220K", "AFFECTED", lambda px, py: pic_tent(px, py, GREEN))
-    card(520, 590, 480, 168, PURPLE, "UKRAINE - WAR",
+    card(24, 558, 480, 158, NAVY, "STRAIT OF HORMUZ - IRAN",
+         "IRAN SAYS 5 TANKERS ABLAZE",
+         "IRAN'S GUARDS SAID FIVE TANKERS CAUGHT FIRE IN "
+         "THE STRAIT. US F-16 DOWNED BY OWN JET.",
+         "5", "TANKERS", lambda px, py: pic_ship(px, py, NAVY))
+    card(520, 558, 480, 158, GREEN, "GAZA - WAR AND STORM",
+         "ISRAEL KILLS HAMAS CHIEF",
+         "ISRAEL SAID ITS FORCES KILLED HAMAS'S CHIEF. "
+         "A STORM THREATENS 220,000 DISPLACED.",
+         "220K", "DISPLACED", lambda px, py: pic_tent(px, py, GREEN))
+
+    # ---- story cards, row 3
+    card(24, 726, 480, 158, PURPLE, "UKRAINE - WAR",
          "UKRAINE HITS FUEL PLANT",
          "DRONES STRUCK THE REDKINO PLANT IN TVER, MAKER OF "
          "CRUISE-MISSILE FUEL.", "600K", "UK TOLL CLAIM",
          lambda px, py: pic_rocket(px, py, PURPLE))
-
-    # ---- wide card, row 3
-    wy = 768
-    rect(24, wy, 976, 148, WHITE)
-    frame(24, wy, 976, 148, INK, 3)
-    rect(24, wy, 976, 30, NAVY)
-    draw_text(34, wy + 8, "UNITED STATES - TRADE AND DEFENCE", 2, WHITE)
-    draw_block(36, wy + 42, "TRUMP WARNS FIRMS: BUILD IN US OR FACE 300% TARIFFS",
-               3, INK, 700, 27)
-    draw_block(36, wy + 104,
-               "AT THE REAGAN LIBRARY, TRUMP REAFFIRMED HIS TARIFF POLICY. "
-               "HEGSETH SEEKS A $1.5 TRILLION MILITARY BUDGET.", 2, INK, 700, 18)
-    draw_text(800, wy + 42, "300%", 7, RED)
-    pic_chart_up(836, wy + 94, NAVY)
+    card(520, 726, 480, 158, RED, "UNITED STATES - TRADE",
+         "TRUMP WARNS OF 300% TARIFFS",
+         "COMPANIES NOT BUILDING FACTORIES IN THE US FACE "
+         "TARIFFS OF 300%, TRUMP WARNS AT REAGAN LIBRARY.",
+         "300%", "TARIFF THREAT", lambda px, py: pic_chart_up(px, py, RED))
 
     # ---- ticker
-    ty2 = 928
-    rect(0, ty2, W, 96, INK)
+    ty2 = 896
+    rect(0, ty2, W, 128, INK)
     rect(0, ty2, W, 5, GOLD)
     draw_text(24, ty2 + 12, "ALSO TODAY:", 2, GOLD)
-    draw_block(190, ty2 + 12,
-               "BITCOIN BELOW $42,000 * US STOCKS TRADE 23 HOURS A DAY * "
-               "INDONESIA $194B INVESTMENT PIPELINE * HENNA JOINS UNESCO "
-               "LIST, INDIA NOW 17 * GUKESH DRAWS GAME 8", 2, WHITE, 810, 18)
+    draw_block(24, ty2 + 38,
+               "GAMBIA: BARROW WINS THIRD TERM * AUSTRALIA UNDER-16 "
+               "SOCIAL BAN AFFECTS 1.5M ACCOUNTS * BITCOIN BELOW "
+               "$42,000 * HOUTHIS CLAIM RIYADH DRONE STRIKE * ECUADOR "
+               "FLOODS: 119 SINCE AUGUST * HENNA JOINS UNESCO LIST * "
+               "GUKESH DRAWS GAME 8 * SCHUMER TO RETIRE IN 2028",
+               2, WHITE, 952, 20)
 
 
 def main():
